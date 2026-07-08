@@ -1,0 +1,31 @@
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[artifacts]
+paths = ["/app/report.json"]
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = ["File format parsing and serialization","text_processing",]
+task_objective = ["analyze"]
+artifact_type = ["generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+difficulty_explanation = "Difficulty is high because the log parsing and aggregation logic is complex. And also it will help the engineer how the clients are using the product and what they are facing."
+solution_explanation = "Read the access log, count total requests, status codes, top IP and top path  and write a JSON summary report to /app/report.json."
+verification_explanation = "Check that /app/report.json exists and contains the exact expected JSON summary."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
